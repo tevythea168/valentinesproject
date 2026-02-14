@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Message Sent 💌</title>
+    <style>
+        body {
+            background: #ffccd5;
+            text-align: center;
+            font-family: 'Comic Sans MS', sans-serif;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #ff3399;
+            margin-bottom: 30px;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #ff80aa;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.2em;
+            margin: 5px;
+        }
+        p {
+            font-size: 1.2em;
+            margin: 15px 0;
+        }
+        /* Floating hearts */
+        .floating {
+            position: absolute;
+            font-size: 2em;
+            animation: float 6s infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity:1; }
+            50% { transform: translateY(-300px) rotate(180deg); opacity:0.7; }
+            100% { transform: translateY(-600px) rotate(360deg); opacity:0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎉 Your Valentine’s message was sent!</h1>
+    <p>Share this link with your friend so they can see it:</p>
+    <p><a href="{{ receiver_link }}">{{ receiver_link }}</a></p>
+    <p>Or go back to <a href="/">Send another message</a></p>
+
+    <!-- Cute floating hearts -->
+    <div class="floating" style="left:10%; top:300px;">💌</div>
+    <div class="floating" style="left:40%; top:400px;">💌</div>
+    <div class="floating" style="left:70%; top:350px;">💌</div>
+    <div class="floating" style="left:20%; top:500px;">💌</div>
+    <div class="floating" style="left:60%; top:250px;">💌</div>
+</body>
+</html>

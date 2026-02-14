@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Send Your Valentine’s Message 💌</title>
+    <style>
+        body { 
+            background: #ffccd5; 
+            text-align:center; 
+            font-family: sans-serif; 
+            overflow:hidden; 
+        }
+        h1 { 
+            font-size: 2.5em; 
+            margin-top: 50px; 
+        }
+        .input-box { 
+            margin: 10px 0; 
+            font-size: 1.2em; 
+            padding: 10px; 
+            border-radius: 10px; 
+            border: none; 
+            width: 300px; 
+        }
+        button { 
+            padding: 10px 20px; 
+            font-size: 1.2em; 
+            border-radius: 10px; 
+            background: #ff80aa; 
+            border:none; 
+            color:white; 
+            cursor:pointer; 
+        }
+
+        /* Floating 💌 letters */
+        .floating {
+            position: fixed;
+            bottom: -10px;
+            animation-name: floatUp;
+            animation-timing-function: linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity:1; }
+            100% { transform: translateY(-100vh); opacity:0; }
+        }
+    </style>
+</head>
+<body>
+<h1>Send Your Valentine’s Message 💌</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="receiver" placeholder="Who do you want to send to?" class="input-box" required><br>
+    <input type="text" name="sender" placeholder="Your name" class="input-box" required><br>
+    <textarea name="content" placeholder="Write your message..." class="input-box" style="height:100px;"></textarea><br>
+    <button type="submit">Send Message 💖</button>
+</form>
+
+<!-- Floating 💌 letters -->
+<script>
+function createFloatingLetter() {
+    const letter = document.createElement("div");
+    letter.classList.add("floating");
+    letter.innerHTML = "💌"; // Letter emoji
+
+    // Random horizontal position
+    letter.style.left = Math.random() * 100 + "vw";
+
+    // Random size
+    letter.style.fontSize = Math.random() * 30 + 15 + "px";
+
+    // Random animation duration
+    letter.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(letter);
+
+    // Remove after animation
+    setTimeout(() => letter.remove(), 5000);
+}
+
+// Create a letter every 300ms
+setInterval(createFloatingLetter, 300);
+</script>
+
+</body>
+</html>
